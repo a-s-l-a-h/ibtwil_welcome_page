@@ -1,423 +1,363 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ibtwil – I Built The Way I Like 🙂</title>
-<meta name="description" content="ibtwil – I Built The Way I Like 🙂. Custom 3D printing service, 3D printers sales, and machine maintenance.">
-<link rel="icon" href="./assets/ibtwil.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-<style>
-  :root {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-hover: #1f242c;
-    --border: #2b323c;
-    --border-accent: #444c56;
-    --text-main: #f0f6fc;
-    --text-muted: #8b949e;
-    --orange: #ff7a2f;
-    --yellow: #ffc83d;
-    --font-main: 'Space Grotesk', sans-serif;
-    --font-mono: 'Space Mono', monospace;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  body {
-    background-color: var(--bg);
-    color: var(--text-main);
-    font-family: var(--font-main);
-    line-height: 1.6;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 24px;
-    width: 100%;
-  }
-
-  /* Header */
-  header {
-    border-bottom: 1px solid var(--border);
-    padding: 16px 0;
-  }
-
-  .nav-wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: var(--text-main);
-  }
-
-  .brand-logo-img {
-    width: 44px;
-    height: 44px;
-    border-radius: 8px;
-    object-fit: cover;
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .brand-name {
-    font-size: 1.45rem;
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.5px;
-  }
-
-  .brand-motto {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-  }
-
-  .brand-motto span {
-    color: var(--yellow);
-  }
-
-  /* Hero Section */
-  .hero {
-    padding: 60px 0 40px;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 40px;
-    align-items: center;
-  }
-
-  @media (max-width: 860px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>ibtwil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3f1ec;
+      --surface: #ffffff;
+      --hover-bg: #ebe8e0;
+      --ink: #121211;
+      --muted: #66645e;
+      --accent: #d9381e;
+      --line: #121211;
+      --grain: #000000;
     }
-  }
 
-  .hero-tag {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--orange);
-    margin-bottom: 12px;
-    display: inline-block;
-  }
-
-  .hero h1 {
-    font-size: clamp(2rem, 4.2vw, 3.2rem);
-    line-height: 1.15;
-    font-weight: 700;
-    letter-spacing: -1px;
-    margin-bottom: 16px;
-  }
-
-  .hero h1 em {
-    font-style: normal;
-    color: var(--yellow);
-  }
-
-  .hero-desc {
-    font-size: 1.05rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-    margin-bottom: 24px;
-  }
-
-  .hero-image-wrap {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-    background: var(--surface);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
-  }
-
-  .hero-image {
-    width: 100%;
-    height: 100%;
-    max-height: 380px;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* Services Grid */
-  .services-section {
-    padding: 30px 0 60px;
-  }
-
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .section-label::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-
-  @media (max-width: 860px) {
-    .grid {
-      grid-template-columns: 1fr;
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #111110;
+        --surface: #1b1b19;
+        --hover-bg: #1c1c1a;
+        --ink: #f3f1ec;
+        --muted: #9c9990;
+        --accent: #ff5136;
+        --line: #3a3a35;
+        --grain: #ffffff;
+      }
     }
-  }
 
-  .card {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    padding: 30px 24px;
-    border-radius: 6px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: border-color 0.2s ease;
-  }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  .card:hover {
-    border-color: var(--border-accent);
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  .card-top {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--orange);
-    margin-bottom: 16px;
-  }
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
 
-  .card h2 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
+    /* Subtle paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: radial-gradient(var(--grain) 0.75px, transparent 0.75px);
+      background-size: 6px 6px;
+      z-index: 99;
+    }
 
-  .card p {
-    font-size: 0.95rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 24px;
-  }
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
 
-  .bullet-list {
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: #9aa7b5;
-    border-top: 1px dashed var(--border);
-    padding-top: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
+    /* Top Bar */
+    header {
+      border-bottom: 1.5px solid var(--line);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      text-transform: lowercase;
+    }
 
-  .bullet-list li::before {
-    content: "• ";
-    color: var(--orange);
-  }
+    .brand-mark {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-  /* Identity block */
-  .ethos-section {
-    padding: 10px 0 70px;
-  }
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
 
-  .ethos-box {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    padding: 32px;
-    border-radius: 6px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
+    .header-meta {
+      display: flex;
+      gap: 1.5rem;
+      color: var(--muted);
+    }
 
-  .ethos-box h3 {
-    font-size: 1.3rem;
-    margin-bottom: 6px;
-  }
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
 
-  .ethos-box p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    max-width: 620px;
-  }
+    /* Origin Tag */
+    .origin-tag {
+      display: inline-block;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.75rem;
+      border: 1.5px solid var(--line);
+      margin-bottom: 2.25rem;
+      background: var(--surface);
+      color: var(--ink);
+    }
 
-  .ethos-badge {
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    padding: 12px 18px;
-    border-radius: 4px;
-    color: var(--yellow);
-    white-space: nowrap;
-  }
+    /* Interactive Acronym Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1.5px solid var(--line);
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 3.5rem;
+    }
 
-  /* Footer */
-  footer {
-    margin-top: auto;
-    border-top: 1px solid var(--border);
-    padding: 24px 0;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-muted);
-  }
+    .card {
+      padding: 2.5rem 2rem;
+      position: relative;
+      transition: background-color 0.2s ease;
+    }
 
-  .footer-wrap {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-</style>
+    .card:first-child {
+      border-right: 1.5px solid var(--line);
+    }
+
+    .card:hover {
+      background-color: var(--hover-bg);
+    }
+
+    .card-index {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .card-label {
+      font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+      font-weight: 400;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.02em;
+    }
+
+    .acrostic-line {
+      font-size: clamp(1.65rem, 2.9vw, 2.45rem);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .acrostic-line .init {
+      display: inline-block;
+      color: var(--ink);
+      font-weight: 700;
+      border-bottom: 2px solid var(--accent);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .card:hover .acrostic-line .init {
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Bottom Hero Statement */
+    .hero-statement {
+      font-size: clamp(2.4rem, 6.2vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      max-width: 18ch;
+      margin-bottom: 0;
+    }
+
+    .hero-statement span.highlight {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0 0.18em;
+      display: inline-block;
+    }
+
+    /* Hand-drawn style smiley button */
+    .smiley-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin-left: 0.35rem;
+      padding: 0.42rem 0.65rem;
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      font-family: 'IBM Plex Mono', monospace;
+      cursor: pointer;
+      color: var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .smiley-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .smiley-svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1.5px solid var(--line);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Floating Smiley Stamp */
+    .pop-smiley {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.6rem;
+      color: var(--ink);
+      z-index: 100;
+      animation: floatUp 0.9s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translateY(-48px) rotate(12deg) scale(1.25); }
+    }
+
+    /* Responsive */
+    @media (max-width: 780px) {
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card:first-child {
+        border-right: none;
+        border-bottom: 1.5px solid var(--line);
+      }
+
+      .card {
+        padding: 2rem 1.25rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Header -->
   <header>
-    <div class="container">
-      <div class="nav-wrap">
-        <a href="/" class="brand">
-          <!-- Adjust image extension if you have ibtwil.png or ibtwil.webp -->
-          <img src="./assets/ibtwil.webp" alt="ibtwil" class="brand-logo-img" onerror="this.src='./assets/ibtwil.png'">
-          <div class="brand-text">
-            <span class="brand-name">ibtwil</span>
-            <span class="brand-motto">I Built The Way I Like <span>🙂</span></span>
-          </div>
-        </a>
-      </div>
+    <a href="#" class="brand-mark">
+      <span class="dot"></span>
+      <span>ibtwil.com</span>
+    </a>
+    <div class="header-meta mono">
+      <span>status: building</span>
     </div>
   </header>
 
-  <!-- Hero with Image -->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div>
-          <span class="hero-tag">// Additive Manufacturing & Hardware</span>
-          <h1>Custom 3D Printing, Printer Sales &amp; <em>Dedicated Service</em>.</h1>
-          <p class="hero-desc">
-            Standard off-the-shelf parts don't always fit. We print prototypes, custom functional components, supply reliable 3D printing equipment, and keep your machines running at peak performance.
-          </p>
+  <main>
+    <div class="origin-tag mono">where ibtwil came from</div>
+
+    <section class="split-grid" aria-label="Meaning of IBTWIL">
+      <div class="card">
+        <div class="card-index mono">
+          <span>i·b·t·w·i·l</span>
         </div>
-        
-        <div class="hero-image-wrap">
-          <!-- Uses your new printer image -->
-          <img src="./assets/3d_printer_picture.png" alt="3D Printer setup" class="hero-image" onerror="this.src='./assets/3d_printer_picture.jpg'">
-        </div>
+        <p class="card-label">Take it as motivation</p>
+        <p class="acrostic-line">
+          <span class="init">i</span>
+          <span class="init">b</span>elieve
+          <span class="init">t</span>he
+          <span class="init">w</span>orld
+          <span class="init">i</span>s
+          <span class="init">l</span>imitless
+        </p>
       </div>
-    </div>
-  </section>
 
-  <!-- Services Grid -->
-  <section class="services-section">
-    <div class="container">
-      <div class="section-label">What We Do</div>
-      
-      <div class="grid">
-        <!-- Service 1 -->
-        <div class="card">
-          <div>
-            <div class="card-top">01 / MANUFACTURING</div>
-            <h2>3D Printing Service</h2>
-            <p>From CAD model to physical item. Custom rapid prototyping, replacement gears, functional mechanical brackets, and project enclosures.</p>
-          </div>
-          <ul class="bullet-list">
-            <li>Rapid prototypes & proof of concept</li>
-            <li>Functional end-use components</li>
-            <li>Custom project parts & brackets</li>
-          </ul>
+      <div class="card">
+        <div class="card-index mono">
+          <span>i·b·t·w·i·l</span>
         </div>
-
-        <!-- Service 2 -->
-        <div class="card">
-          <div>
-            <div class="card-top">02 / HARDWARE</div>
-            <h2>3D Printer Sales</h2>
-            <p>Reliable desktop 3D printers, direct drive extruders, build plates, quality filaments, and upgrades selected for makers and engineers.</p>
-          </div>
-          <ul class="bullet-list">
-            <li>Tested reliable printer models</li>
-            <li>Hardware upgrades & nozzles</li>
-            <li>Filaments & build accessories</li>
-          </ul>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="card">
-          <div>
-            <div class="card-top">03 / TECHNICAL</div>
-            <h2>Printer Service &amp; Repair</h2>
-            <p>Full machine maintenance, troubleshooting print failures, axis alignment, firmware configuration, and hotend repairs.</p>
-          </div>
-          <ul class="bullet-list">
-            <li>Calibration & bed-level setup</li>
-            <li>Hardware troubleshooting & repairs</li>
-            <li>Firmware tuning & optimizations</li>
-          </ul>
-        </div>
+        <p class="card-label">Or take it as motivation:</p>
+        <p class="acrostic-line">
+          <span class="init">i</span>
+          <span class="init">b</span>uilt
+          <span class="init">t</span>he
+          <span class="init">w</span>ay
+          <span class="init">i</span>
+          <span class="init">l</span>ike
+          <button type="button" class="smiley-btn" id="smileyBtn" title="click for a smiley" aria-label="click for a smiley">
+            <svg class="smiley-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </button>
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Brand meaning / Maker core -->
-  <section class="ethos-section">
-    <div class="container">
-      <div class="ethos-box">
-        <div>
-          <h3>Build it your own way.</h3>
-          <p>Whether you need a part fabricated, a new machine for your bench, or an existing printer restored to life—<strong>ibtwil</strong> is built around the maker spirit.</p>
-        </div>
-        <div class="ethos-badge">
-          I Built The Way I Like 🙂
-        </div>
-      </div>
-    </div>
-  </section>
+    <h1 class="hero-statement">
+      A brand that concerns <span class="highlight">your views</span>
+    </h1>
+  </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-wrap">
-        <div>ibtwil.com · I Built The Way I Like 🙂</div>
-        <div>3D Printing Service · Hardware Sales · Service &amp; Repair</div>
-      </div>
-    </div>
+  <footer class="mono">
+    <span>www.ibtwil.com</span>
   </footer>
+
+  <script>
+    // Interactive smiley pop effect
+    const smileyBtn = document.getElementById('smileyBtn');
+    const smileys = ['☺', ':)', ':D'];
+
+    smileyBtn.addEventListener('click', (e) => {
+      const pop = document.createElement('span');
+      pop.className = 'pop-smiley mono';
+      pop.textContent = smileys[Math.floor(Math.random() * smileys.length)];
+      pop.style.left = `${e.clientX - 10}px`;
+      pop.style.top = `${e.clientY - 20}px`;
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 900);
+    });
+  </script>
 
 </body>
 </html>
