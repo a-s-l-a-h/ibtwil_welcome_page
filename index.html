@@ -207,7 +207,7 @@
       display: inline-block;
     }
 
-    /* Hand-drawn style smiley button */
+    /* Hand-drawn style smiley button (always white in both light & dark modes) */
     .smiley-btn {
       display: inline-flex;
       align-items: center;
@@ -215,18 +215,28 @@
       vertical-align: middle;
       margin-left: 0.35rem;
       padding: 0.42rem 0.65rem;
-      border: 1.5px solid var(--ink);
-      background: var(--surface);
+      border: 1.5px solid #121211;
+      background: #ffffff;
       font-family: 'IBM Plex Mono', monospace;
       cursor: pointer;
-      color: var(--ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s ease;
-      box-shadow: 3px 3px 0 var(--ink);
+      color: #121211;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 3px 3px 0 #121211;
     }
 
     .smiley-btn:active {
       transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
+      box-shadow: 1px 1px 0 #121211;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .smiley-btn {
+        box-shadow: 3px 3px 0 #7a7870;
+      }
+
+      .smiley-btn:active {
+        box-shadow: 1px 1px 0 #7a7870;
+      }
     }
 
     .smiley-svg {
@@ -346,7 +356,7 @@
   <script>
     // Interactive smiley pop effect
     const smileyBtn = document.getElementById('smileyBtn');
-    const smileys = ['☺', ':)', ':D'];
+    const smileys = ['☺', ':)', ':D', '☻'];
 
     smileyBtn.addEventListener('click', (e) => {
       const pop = document.createElement('span');
