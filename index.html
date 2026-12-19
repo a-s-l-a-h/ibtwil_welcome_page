@@ -21,6 +21,7 @@
       --accent: #d9381e;
       --line: #121211;
       --grain: #000000;
+      --side-space: clamp(1.5rem, 10vw, 12rem);
     }
 
     @media (prefers-color-scheme: dark) {
@@ -77,7 +78,7 @@
     /* Top Bar */
     header {
       border-bottom: 1.5px solid var(--line);
-      padding: 1rem 1.5rem;
+      padding: 1rem var(--side-space);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -114,9 +115,7 @@
     main {
       flex: 1;
       width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 3.5rem 1.5rem 4rem;
+      padding: 3.5rem var(--side-space) 4rem;
     }
 
     /* Origin Tag */
@@ -175,6 +174,11 @@
       font-weight: 500;
       line-height: 1.25;
       letter-spacing: -0.02em;
+    }
+
+    .acrostic-line .word {
+      display: inline-block;
+      white-space: nowrap;
     }
 
     .acrostic-line .init {
@@ -248,7 +252,7 @@
     /* Footer */
     footer {
       border-top: 1.5px solid var(--line);
-      padding: 1.25rem 1.5rem;
+      padding: 1.25rem var(--side-space);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -284,7 +288,7 @@
       }
 
       .card {
-        padding: 2rem 1.25rem;
+        padding: 1.75rem 1.25rem;
       }
     }
   </style>
@@ -311,12 +315,12 @@
         </div>
         <p class="card-label">Take it as motivation</p>
         <p class="acrostic-line">
-          <span class="init">i</span>
-          <span class="init">b</span>elieve
-          <span class="init">t</span>he
-          <span class="init">w</span>orld
-          <span class="init">i</span>s
-          <span class="init">l</span>imitless
+          <span class="word"><span class="init">i</span></span>
+          <span class="word"><span class="init">b</span>elieve</span>
+          <span class="word"><span class="init">t</span>he</span>
+          <span class="word"><span class="init">w</span>orld</span>
+          <span class="word"><span class="init">i</span>s</span>
+          <span class="word"><span class="init">l</span>imitless</span>
         </p>
       </div>
 
@@ -326,20 +330,21 @@
         </div>
         <p class="card-label">Or take it as motivation:</p>
         <p class="acrostic-line">
-          <span class="init">i</span>
-          <span class="init">b</span>uilt
-          <span class="init">t</span>he
-          <span class="init">w</span>ay
-          <span class="init">i</span>
-          <span class="init">l</span>ike
-          <button type="button" class="smiley-btn" id="smileyBtn" title="click for a smiley" aria-label="click for a smiley">
-            <svg class="smiley-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-              <line x1="9" y1="9" x2="9.01" y2="9"></line>
-              <line x1="15" y1="9" x2="15.01" y2="9"></line>
-            </svg>
-          </button>
+          <span class="word"><span class="init">i</span></span>
+          <span class="word"><span class="init">b</span>uilt</span>
+          <span class="word"><span class="init">t</span>he</span>
+          <span class="word"><span class="init">w</span>ay</span>
+          <span class="word"><span class="init">i</span></span>
+          <span class="word"><span class="init">l</span>ike
+            <button type="button" class="smiley-btn" id="smileyBtn" title="click for a smiley" aria-label="click for a smiley">
+              <svg class="smiley-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+              </svg>
+            </button>
+          </span>
         </p>
       </div>
     </section>
@@ -348,6 +353,8 @@
       A brand that concerns <span class="highlight">your views</span>
     </h1>
   </main>
+  <br>
+  <br>
 
   <footer class="mono">
     <span>www.ibtwil.com</span>
